@@ -1,0 +1,462 @@
+
+
+/* 1. 主要容器與結構 */
+.ticket-container {
+    max-width: 1350px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px #0001;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.ticket-top {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.poster {
+    width: 800px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px #0002;
+}
+/* 場次選擇按鈕群組（直向排列美化） */
+.session-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 18px 0 0 0;
+}
+.session-btn {
+    padding: 18px 0;
+    font-size: 1.18em;
+    font-weight: 600;
+    border: 2px solid #ff8a00;
+    background: #fff7e6;
+    color: #d62828;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border 0.18s;
+    margin: 0;
+    outline: none;
+    box-shadow: 0 2px 8px #ff8a0022;
+}
+.session-btn.active,
+.session-btn:focus {
+    background: linear-gradient(90deg, #ff8a00 0%, #ffd36e 100%);
+    color: #fff;
+    border-color: #ff8a00;
+    box-shadow: 0 4px 16px #ff8a0033;
+}
+.session-btn:hover:not(.active) {
+    background: #ffe0b2;
+    color: #ff8a00;
+}
+.event-info {
+    flex: 1;
+    text-align: center;
+}
+
+.event-info h2 {
+    margin: 0 0 16px 0;
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+}
+
+.event-info p,
+.event-info label,
+.event-info select {
+    font-size: 1.18rem;
+}
+
+.event-info .date-select {
+    margin: 16px 0;
+}
+
+/* 2. 場地座位圖區塊 */
+.seat-section {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.half-width {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 50%;
+    box-sizing: border-box;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.venue-map {
+    flex: 1.2;
+    min-width: 380px;
+    max-width: 650px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 32px;
+    align-self: flex-start;
+    z-index: 2;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.venue-map-title {
+    text-align: center;
+}
+
+.venue-map-img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #0002;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.venue-map-legend {
+    margin-top: 16px;
+    list-style: none;
+    padding: 0;
+    font-size: 0.95em;
+}
+
+.venue-map-legend li {
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.legend-vip {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: #ffd700;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+
+.legend-a {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: #ffb6b6;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+
+.legend-b {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: #b6e0ff;
+    border-radius: 3px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.35em;
+    margin: 0 4px;
+}
+
+/* 3. 票價座位選擇區塊 */
+.choose-ticket {
+    flex: 1.2;
+    min-width: 260px;
+}
+
+.choose-ticket-title {
+    text-align: center;
+}
+
+.zone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* 票區區塊 */
+.zone-block {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fff;
+    padding: 16px 14px;
+    margin-bottom: 0;
+    /* 讓內部選項更整齊 */
+    min-width: 260px;
+}
+
+/* 票區顏色區塊 */
+.zone-block.vvip {
+    background: #e3edff;
+    border-left: 8px solid #0c71f5;
+}
+.zone-block.red {
+    background: #ffeaea;
+    border-left: 8px solid #f91515;
+}
+.zone-block.purple {
+    background: #f3eaff;
+    border-left: 8px solid #7b15f7;
+}
+.zone-block.yellow {
+    background: #fffbe5;
+    border-left: 8px solid #f8e922;
+}
+.zone-block .zone-title {
+    font-size: 1.18em;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+.zone-block.vvip .zone-title { color: #0c71f5; }
+.zone-block.red .zone-title { color: #f91515; }
+.zone-block.purple .zone-title { color: #7b15f7; }
+.zone-block.yellow .zone-title { color: #bfa100; }
+.zone-title {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* 票區內每一行選項 */
+.subzone-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 6px 0;
+    border-bottom: 2px dashed #ff8a00;
+    min-height: 44px;
+    gap: 0;
+}
+.subzone-row:last-child {
+    border-bottom: none;
+}
+.subzone-row span {
+    display: inline-block;
+    min-width: 60px;
+    text-align: left;
+    font-size: 1.08em;
+    margin-right: 8px;
+}
+
+.ticket-qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #bbb;
+    background: #fff;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin: 0 2px;
+}
+.ticket-qty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    font-size: 1em;
+    font-weight: bold;
+    margin: 0 6px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px #0001;
+    transition: background 0.15s;
+}
+.ticket-price {
+    color: #888;
+    font-size: 1.05em;
+    margin-left: 10px;
+    min-width: 60px;
+    text-align: right;
+    display: inline-block;
+    color: #888;
+    font-size: 1.05em;
+    margin-left: 10px;
+    min-width: 60px;
+    text-align: right;
+    display: inline-block;
+}
+.subzone-row .remain {
+    color: #e0484d;
+    font-size: 0.95em;
+    min-width: 60px;
+}
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #bbb;
+    background: #fff;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+.price {
+    color: #888;
+    font-size: 0.95em;
+    margin-left: 8px;
+}
+
+@media (max-width: 900px) {
+    .qty {
+        width: 28px;
+        height: 28px;
+        font-size: 1.08em;
+        margin: 0 2px;
+    }
+}
+@media (max-width: 900px) {
+    .zone-block {
+        min-width: 0;
+    }
+    .subzone-row span,
+    .subzone-row .remain,
+    .subzone-row .price {
+        min-width: 44px;
+        font-size: 0.98em;
+        margin-right: 4px;
+    }
+    .qty {
+        width: 22px;
+        font-size: 0.98em;
+    }
+    .price {
+        min-width: 44px;
+        margin-left: 4px;
+    }
+}
+@media (max-width: 900px) {
+    .seat-section {
+        flex-direction: column;
+        gap: 24px;
+        align-items: stretch;
+    }
+    .half-width {
+        max-width: 100%;
+        width: 100%;
+        min-width: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .venue-map {
+        position: static;
+        max-width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .venue-map-img {
+        max-width: 100%;
+    }
+}
+@media (max-width: 768px) {
+    .venue-map {
+        max-width: 100%;
+        min-width: auto;
+    }
+}
+@media (max-width: 600px) {
+    .ticket-container {
+        padding: 10px 2vw;
+    }
+    .seat-section {
+        gap: 12px;
+    }
+    .venue-map-img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+/* 4. 總金額與按鈕 */
+.total-section {
+    text-align: center;
+    font-size: 1em;
+    font-weight: 700;
+    margin: 36px auto 0 auto;
+    background: #fff2df;
+    color: #363636;
+    border-radius: 14px;
+    border: 1.5px solid #ff8a00;
+    box-shadow: 0 2px 10px #ff8a0012;
+    padding: 18px 0 14px 0;
+    letter-spacing: 1px;
+    max-width: 320px;
+    transition: box-shadow 0.18s, border 0.18s;
+}
+.buy-btn {
+    display: block;
+    margin: 32px auto 0 auto;
+    padding: 14px 48px;
+    font-size: 1.18em;
+    font-weight: 600;
+    background: #fff;
+    color: #ff8a00;
+    border: 2px solid #ff8a00;
+    border-radius: 24px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #ff8a0012;
+    letter-spacing: 1.5px;
+    transition: background 0.18s, color 0.18s, border 0.18s, box-shadow 0.18s, transform 0.12s;
+}
+.buy-btn:hover {
+    background: #ff8a00;
+    color: #fff;
+    border-color: #ff8a00;
+    box-shadow: 0 4px 16px #ff8a0033;
+    transform: translateY(-1.5px) scale(1.03);
+}
+/* 5. 下拉選單與場次選擇（如有） */
+.styled-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #fff url('data:image/svg+xml;utf8,<svg fill="%23d62828" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7.293 7.293a1 1 0 011.414 0L10 8.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z"/></svg>') no-repeat right 0.8em center/1.2em 1.2em;
+    border: 1.5px solid #d62828;
+    border-radius: 8px;
+    padding: 10px 38px 10px 16px;
+    font-size: 1.13rem;
+    color: #d62828;
+    font-weight: 600;
+    outline: none;
+    transition: border .18s, box-shadow .18s;
+    box-shadow: 0 2px 8px #0001;
+    margin-top: 6px;
+}
+.styled-select:focus {
+    border-color: #ba1e2c;
+    box-shadow: 0 0 0 3px #f7d6d6;
+}
+.session-group {
+    display: flex;
+    gap: 12px;
+    margin: 10px 0 0 0;
+}
+.session-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1.5px solid #d62828;
+    background: #fff;
+    color: #d62828;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .18s, color .18s;
+}
+.session-btn.active,
+.session-btn:focus {
+    background: #d62828;
+    color: #fff;
+    outline: none;
+}

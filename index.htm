@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <link rel="icon" type="image/png" href="./img/ICON.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket-首頁</title>
+  <link rel="stylesheet" href="./indstyle.css">
+  <script src="./carousel.js" defer></script>
+</head>
+
+<body>
+  <header aria-label="網站頁首">
+    <div class="app">
+      <img class="logo" src="./img/ICON.png">
+      <P class="logo-text">Ticket</P>
+      <section class="search-active">
+        <form class="box-search" role="search">
+          <input type="search" placeholder="搜尋活動.." aria-label="搜尋活動">
+          <button type="submit"> 搜尋</button>
+        </form>
+      </section>
+      <nav aria-label="主選單">
+        <ul>
+          <li><a href="./index.htm">首頁</a></li>
+          <li><a href="./index.htm#featured">活動</a></li>
+          <li><a href="./index.htm#news">最新消息</a></li>
+          <li><a href="./out.html">購票</a></li>
+          <li><a href="./order.html">訂單資訊</a></li>
+          <li><a href="./qna.html">Q&A</a></li>
+        </ul>
+      </nav>
+      <a href="/login" class="login-btn">會員登入</a>
+    </div>
+  </header>
+  <!-- 輪播圖 -->
+  <main>
+    <div class="carousel">
+      <div class="slides">
+        <div class="slide">
+          <img src="./img/5433e856-da58-4258-b22f-74309f5353d7.webp" alt="TWICE">
+          <div class="slide-caption">
+            <div class="slide-title">TWICE 巡迴演唱會</div>
+            <button class="slide-more" onclick="location.href='out.html'">更多資訊</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./img/IMG_2207.png" alt="蔡冠">
+          <div class="slide-caption">
+            <div class="slide-title">蔡冠雙TALK</div>
+            <button class="slide-more" onclick="location.href='event_tsai.html'">更多資訊</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./img/25_wakinkh_06c6607e022d465de243fc2a10bc3a5f.jpg" alt="周華健">
+          <div class="slide-caption">
+            <div class="slide-title">周華健-少年的奇幻冒險</div>
+            <button class="slide-more" onclick="location.href='event_wakin.html'">更多資訊</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./img/25_ksmasters_654172c170cd3d4580f8fe0064d86a26.jpg" alt="羽球">
+          <div class="slide-caption">
+            <div class="slide-title">羽球大師賽</div>
+            <button class="slide-more" onclick="location.href='event_badminton.html'">更多資訊</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./img/gd.JPG" alt="G-DRAGON">
+          <div class="slide-caption">
+            <div class="slide-title">G-DRAGON 2025 WORLD TOUR [Übermensch] IN TAIPEI</div>
+            <button class="slide-more" onclick="location.href='event_gd.html'">更多資訊</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./img/ChatGPT Image 2025年9月5日 上午11_55_03.png" alt="胖虎(技安)演唱會">
+          <div class="slide-caption">
+            <div class="slide-title">技安[胖虎]演唱會
+            </div>
+            <button class="slide-more" onclick="location.href='event_panghu.html'">更多資訊</button>
+          </div>
+        </div>
+      </div>
+      <button class="cbtn prev" aria-label="上一張">‹</button>
+      <button class="cbtn next" aria-label="下一張">›</button>
+
+      <div class="dots" role="tablist" aria-label="輪播頁籤"></div>
+    </div>
+    <!-- 搜尋區塊 -->
+    <section class="hero-search">
+      <form class="search-box" role="search">
+        <input type="search" placeholder="搜尋活動、歌手或地點…" aria-label="搜尋活動">
+        <button type="submit"> 搜尋</button>
+      </form>
+    </section>
+
+    <!-- 精選活動 -->
+    <section class="featured">
+      <h2>精選推薦活動</h2>
+      <div class="featured-list">
+        <article class="featured-card">
+          <span class="ribbon vip">VIP</span>
+          <img src="./img/5433e856-da58-4258-b22f-74309f5353d7.webp" alt="推薦活動 1">
+          <div class="info">
+            <h3>TWICE <THIS IS FOR> WORLD TOUR IN KAOHSIUNG</h3>
+            <p class="date">2025/11/22 (六) 18:30</p>
+            <p class="place">高雄國家體育場 (世運主場館)</p>
+            <a href="./out.html" class="btn">立即購票</a>
+          </div>
+        </article>
+
+        <article class="featured-card">
+          <span class="ribbon new">新登場</span>
+          <img src="./img/IMG_2207.png" alt="推薦活動 2">
+          <div class="info">
+            <h3>《菜冠雙Talk》</h3>
+            <p class="date">2025/09/13(周六) 20:00</p>
+            <p class="place">Comedy Plus 卡米地＋ / 北市中山區復興北路480號</p>
+            <a href="#" class="btn">立即購票</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="Activity">
+      <h2>熱門活動</h2>
+      <div class="act-list">
+
+        <!-- 活動卡片 -->
+        <article class="act-card">
+          <span class="status hot">熱賣中</span>
+          <img src="./img/25_wakinkh_06c6607e022d465de243fc2a10bc3a5f.jpg" alt="活動 1">
+          <div class="info">
+            <h3>周華健 少年的奇幻之旅3.0</h3>
+            <p class="date">2025/11/15</p>
+            <p class="place">台北小巨蛋</p>
+            <a href="#" class="btn">立即購票</a>
+          </div>
+        </article>
+        <article class="act-card">
+          <span class="status soon">即將開賣</span>
+          <img src="./img/25_ksmasters_654172c170cd3d4580f8fe0064d86a26.jpg" alt="活動 2">
+          <div class="info">
+            <h3>2025高雄羽球大師賽</h3>
+            <p class="date">2025/09/23~2025/09/28</p>
+            <p class="place">高雄巨蛋</p>
+            <a href="#" class="btn">立即購票</a>
+          </div>
+        </article>
+        <article class="act-card">
+          <span class="status soldout">售完</span>
+          <img src="./img/gd.JPG" alt="活動 3">
+          <div class="info">
+            <h3>G-DRAGON 2025 WORLD TOUR [Übermensch] IN TAIPEI</h3>
+            <p class="date">2025/09/30</p>
+            <p class="place">台北小巨蛋</p>
+            <a href="#" class="btn">立即購票</a>
+          </div>
+        </article>
+        <article class="act-card">
+          <span class="status hot">熱賣中</span>
+          <img src="./img/ChatGPT Image 2025年9月5日 上午11_55_03.png" alt="活動 4">
+          <div class="info">
+            <h3>胖虎(技安)巡迴演唱</h3>
+            <p class="date">2025/10/25</p>
+            <p class="place">台北小巨蛋</p>
+            <a href="./select.html" class="btn">立即購票</a>
+          </div>
+        </article>
+      </div>
+      <div class="more-wrap">
+        <a href="#" class="btn-more">更多活動...</a>
+      </div>
+      </div>
+    </section>
+
+    <section class="calendar-ranking">
+      <!-- 活動日曆 -->
+      <div class="calendar">
+        <h2>活動日曆</h2>
+        <ul class="calendar-list">
+          <li>
+            <span class="date">09/13</span>
+            <span class="event">《菜冠雙Talk》 - 卡米地</span>
+          </li>
+          <li>
+            <span class="date">09/23</span>
+            <span class="event">羽球大師賽 - 高雄巨蛋</span>
+          </li>
+          <li>
+            <span class="date">09/30</span>
+            <span class="event">G-DRAGON 2025 WORLD TOUR [Übermensch] - 台北小巨蛋</span>
+          </li>
+          <li>
+            <span class="date">10/25</span>
+            <span class="event">胖虎(技安)巡迴演唱會 - 台中洲際棒球場</span>
+          </li>
+          <!-- <li>
+            <span class="date">11/22</span>
+            <span class="event">TWICE <THIS IS FOR> WORLD TOUR IN KAOHSIUNG - 高雄巨蛋</span>
+            </li> -->
+        </ul>
+      </div>
+
+      <!-- 熱門排行 -->
+      <div class="ranking">
+        <h2>熱門排行</h2>
+        <ol class="ranking-list">
+          <li><span class="rank">1</span>G-DRAGON 2025 WORLD TOUR [Übermensch] - 台北小巨蛋</li>
+          <li><span class="rank">2</span>TWICE THIS IS FOR WORLD TOUR IN KAOHSIUNG - 高雄巨蛋</li>
+          <li><span class="rank">3</span>胖虎(技安)巡迴演唱會 - 台北小巨蛋 </li>
+          <li><span class="rank">4</span> A-Lin 世界巡迴 - 高雄巨蛋</li>
+          <li><span class="rank">5</span> 林俊傑演唱會 - 台北小巨蛋</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 最新消息 / 公告 -->
+    <!-- <section class="news">
+          <h2>最新消息 / 公告</h2>
+          <ul class="news-list">
+            <li>
+              <span class="date">2025/09/01</span>
+              <a href="#">BLACKPINK WORLD TOUR 高雄場 即將開賣</a>
+            </li>
+            <li>
+              <span class="date">2025/08/20</span>
+              <a href="#">五月天演唱會 加場公告</a>
+            </li>
+            <li>
+              <span class="date">2025/08/10</span>
+              <a href="#">網站系統維護通知</a>
+            </li>
+          </ul>
+          <div class="more">
+            <a href="#">查看更多公告 &raquo;</a>
+          </div>
+        </section> -->
+
+    <section class="news-wrap">
+      <div class="news-area">
+        <h2>最新消息 / 公告</h2>
+        <ul class="timeline">
+          <li>
+            <time class="t-date" datetime="2025-09-01">2025/09/01</time>
+            <a href="#" class="t-title">TWICE <THIS IS FOR> WORLD TOUR IN KAOHSIUNG - 高雄巨蛋</a>
+            <p class="t-note">開賣 9/10 10:00，請提前登入完成驗證。</p>
+          </li>
+          <li>
+            <time class="t-date" datetime="2025-08-20">2025/08/20</time>
+            <a href="#" class="t-title">胖虎(技安)巡迴演唱會 加場公告</a>
+            <p class="t-note">新增 10/26 場次，台北小巨蛋。</p>
+          </li>
+          <li>
+            <time class="t-date" datetime="2025-08-10">2025/08/10</time>
+            <a href="#" class="t-title">網站系統維護通知</a>
+            <p class="t-note">8/15 凌晨 02:00–04:00 暫停服務。</p>
+          </li>
+        </ul>
+        <div class="more"><a href="#">查看更多公告 »</a></div>
+      </div>
+
+      <div class="promo">
+        <a class="promo-card" href="#">
+          <img src="./img/5433e856-da58-4258-b22f-74309f5353d7.webp" alt="主打活動宣傳">
+          <span class="ribbon limited">限量</span>
+          <div class="promo-info">
+            <h3>本月主打｜限量 VIP 套票</h3>
+            <p>含周邊禮包・入場快速通道</p>
+            <span class="promo-cta">立即查看</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 緊急公告 / 跑馬燈 -->
+    <section class="breaking" role="region" aria-label="緊急公告">
+      <!-- 純 CSS 的關閉控制 -->
+      <input type="checkbox" id="breaking-close" class="breaking-close-toggle">
+      <div class="breaking-inner">
+        <strong class="label" aria-hidden="true">緊急公告</strong>
+        <div class="ticker" aria-live="polite">
+          <div class="track">
+            <!-- 重複一份內容，讓滾動循環更順暢 -->
+            <span>🔥 TWICE <THIS IS FOR> WORLD TOUR IN KAOHSIUNG - 高雄巨蛋</span>
+            <span>🚧 8/15 凌晨 02:00–04:00 系統維護</span>
+            <span>➕ 胖虎(技安)巡迴演唱會 10/26 台北小巨蛋場</span>
+
+            <span>🔥 BLACKPINK 高雄場 9/10 10:00 開賣，請提前登入完成驗證</span>
+            <span>🚧 8/15 凌晨 02:00–04:00 系統維護</span>
+            <span>➕ 五月天加開 12/05 小巨蛋場</span>
+          </div>
+        </div>
+        <label for="breaking-close" class="btn-close" aria-label="關閉公告">❌</label>
+      </div>
+    </section>
+
+    <section class="support">
+      <h2>FAQ / 客服支援</h2>
+
+      <div class="support-grid">
+        <!-- 左：FAQ（純 details/summary） -->
+        <div class="faq">
+          <div class="faq-search">
+            <input type="search" placeholder="搜尋常見問題（例如：退票、付款、驗證碼）" aria-label="搜尋常見問題">
+          </div>
+
+          <details open class="faq-item">
+            <summary>如何購票與建立訂單？</summary>
+            <div class="ans">
+              於「購票」頁選擇場次與票價 → 加入購物車 → 登入/註冊 → 確認訂單與付款。
+              完成後可在「訂單資訊」查看 QR Code 票券。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>支援哪些付款方式？</summary>
+            <div class="ans">
+              信用卡（VISA/Master/JCB）、行動支付（Apple Pay/Google Pay）、超商代碼（7 天內繳費）。
+              不同活動主辦可能略有差異，請以結帳頁顯示為準。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>可以退票或改期嗎？</summary>
+            <div class="ans">
+              依主辦規範而定。若活動標示可退票，請於「訂單資訊」→ 該筆訂單 → 申請退票。
+              若逾期或不符合條件，恕無法受理。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>沒有收到驗證碼 / 票券 Email？</summary>
+            <div class="ans">
+              請先檢查垃圾信件匣，並確認信箱是否填寫正確。若仍未收到，請於客服聯絡卡使用「線上客服」或來信處理。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>所有會員都確保一定會有票嗎</summary>
+            <div class="ans">
+              預購的票券會持續開放至售完為止，我們無法保證所有註冊會員都一定有票。若您無法於預購期間順利購得票券，您仍有正式開賣時的購票機會。
+            </div>
+          </details>
+        </div>
+
+        <!-- 右：客服支援入口 -->
+        <aside class="help">
+          <div class="help-card">
+            <h3>需要更多協助？</h3>
+            <p class="hours">客服時段：週一～週日 10:00–20:00（國定假日照常）</p>
+
+            <div class="actions">
+              <a class="btn email" href="mailto:support@example.com">Email 客服</a>
+              <a class="btn chat" href="#">線上客服</a>
+              <a class="btn phone" href="tel:+886-2-1234-5678">02-1234-5678</a>
+            </div>
+
+            <div class="quick">
+              <h4>快速前往</h4>
+              <ul class="quick-links">
+                <li><a href="#">付款問題</a></li>
+                <li><a href="#">退票與退款</a></li>
+                <li><a href="#">票券未寄達</a></li>
+                <li><a href="#">異常訂單</a></li>
+                <li><a href="#">場館與入場</a></li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer-alt">
+    <div class="footer-top">
+      <!-- 品牌 -->
+      <div class="footer-brand">
+        <h2 class="logo">Ticket</h2>
+        <p>您的購票好幫手，安全、快速、可靠。</p>
+      </div>
+
+      <!-- 網站連結 -->
+      <nav class="footer-links">
+        <h3>相關連結</h3>
+        <ul>
+          <li><a class="footer-link-1" href="#">關於Ticket</a></li>
+          <li><a class="footer-link-1" href="#">會員服務條款</a></li>
+          <li><a class="footer-link-1" href="#">隱私權政策</a></li>
+          <li><a class="footer-link-1" href="#">Cookie偏好設定</a></li>
+          <!-- <li><a href="#">客服中心</a></li> -->
+        </ul>
+      </nav>
+
+      <!-- 聯絡方式 -->
+      <div class="footer-contact">
+        <h3>聯絡我們</h3>
+        <p> 02-1234-5678</p>
+        <p> Ticket@concertgo.com</p>
+        <p> 台中市公益路 100 號</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Ticket. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="YouTube">▶️</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body>
+
+</html>

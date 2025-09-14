@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>訂單完成-Ticket</title>
+    <link rel="icon" type="image/png" href="./img/ICON.png">
+    <link rel="stylesheet" href="./indstyle.css">
+    <link rel="stylesheet" href="./success.css">
+</head>
+
+<body>
+    <header aria-label="網站頁首">
+        <div class="app">
+            <img class="logo" src="./img/ICON.png">
+            <P class="logo-text">Ticket</P>
+            <nav aria-label="主選單">
+                <ul>
+                    <li><a href="./">首頁</a></li>
+                    <li><a href="./">活動</a></li>
+                    <li><a href="./">最新消息</a></li>
+                    <li><a href="./">Q&A</a></li>
+                </ul>
+            </nav>
+            <a href="/login" class="login-btn">會員</a>
+        </div>
+    </header>
+
+    <main class="success-wrap">
+        <h1>付款成功 ✅</h1>
+        <p>您的訂單已完成！</p>
+        <p>活動：<strong id="sTitle">胖虎(技安)演唱會</strong></p>
+        <p>場次：<span id="sSession">2025/10/25 (六) 19:00</span></p>
+        <p>地點：<span id="sVenue">台北小巨蛋</span></p>
+        <p>票種：<span id="sTicketType">紅1A 票</span></p>
+        <p>數量：<span id="sQuantity">2</span> 張</p>
+
+        <!-- 簡易票券碼 / QR Code -->
+        <div class="ticket-code" id="ticketCode">TCK12345678</div>
+
+        <a href="./index.htm" class="btn-home">回首頁</a>
+    </main>
+    <footer class="footer-alt">
+        <div class="footer-top">
+            <!-- 品牌 -->
+            <div class="footer-brand">
+                <h2 class="logo">Ticket</h2>
+                <p>您的購票好幫手，安全、快速、可靠。</p>
+            </div>
+
+            <!-- 網站連結 -->
+            <nav class="footer-links">
+                <h3>相關連結</h3>
+                <ul>
+                    <li><a class="footer-link-1" href="#">關於Ticket</a></li>
+                    <li><a class="footer-link-1" href="#">會員服務條款</a></li>
+                    <li><a class="footer-link-1" href="#">隱私權政策</a></li>
+                    <li><a class="footer-link-1" href="#">Cookie偏好設定</a></li>
+                    <!-- <li><a href="#">客服中心</a></li> -->
+                </ul>
+            </nav>
+
+            <!-- 聯絡方式 -->
+            <div class="footer-contact">
+                <h3>聯絡我們</h3>
+                <p> 02-1234-5678</p>
+                <p> Ticket@concertgo.com</p>
+                <p> 台中市公益路 100 號</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 如果 confirm.html 有存資料，可以讀出來
+        const draft = JSON.parse(sessionStorage.getItem('orderDraft') || 'null');
+        if (draft) {
+            document.getElementById('sTitle').textContent = draft.title || '';
+            document.getElementById('sSession').textContent = draft.session || '';
+            document.getElementById('sVenue').textContent = draft.venue || '';
+        }
+        // 模擬生成票券代碼
+        document.getElementById('ticketCode').textContent = "TCK" + Math.floor(10000000 + Math.random() * 90000000);
+    </script>
+</body>
+
+</html>

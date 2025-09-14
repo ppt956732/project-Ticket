@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket- 購票</title>
+  <link rel="icon" type="image/png" href="./img/ICON.png">
+  <link rel="stylesheet" href="selstyle.css">
+  <link rel="stylesheet" href="./indstyle.css">
+</head>
+
+<body>
+  <header aria-label="網站頁首">
+    <div class="app">
+      <img class="logo" src="./img/ICON.png">
+      <P class="logo-text">Ticket</P>
+
+      <nav aria-label="主選單">
+        <ul>
+          <li><a href="/">首頁</a></li>
+          <li><a href="/">活動</a></li>
+          <li><a href="/">最新消息</a></li>
+          <li><a href="/">購票</a></li>
+          <li><a href="/">訂單資訊</a></li>
+          <li><a href="/">Q&A</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticket-container">
+    <div class="ticket-top">
+      <img class="poster" src="./img/ChatGPT Image 2025年9月5日 上午11_55_03.png" alt="胖虎(技安)巡迴演唱 海報">
+      <div class="event-info">
+        <h2>胖虎(技安)演唱會</h2>
+        <p><strong>地點：</strong>台北小巨蛋</p>
+        <div class="date-select">
+          <label style="font-weight:600;">選擇場次：</label>
+          <div class="session-group">
+            <button type="button" class="session-btn active" data-date="2025-10-25">2025/10/25 (六) 19:00</button>
+            <button type="button" class="session-btn" data-date="2025-12-05">2025/12/05 (五) 19:00</button>
+          </div>
+          <input type="hidden" id="date" name="date" value="2025-10-25">
+        </div>
+        <p><strong>主辦單位：</strong>音樂</p>
+      </div>
+    </div>
+    <div class="seat-section">
+      <!-- 場地座位圖 -->
+      <div class="venue-map half-width">
+        <h3 style="text-align:center;border-bottom: 2px solid #ff8a00; color: #363636;">場地座位圖</h3>
+        <img src="./img/3744ae70-339f-11f0-bfe7-8690811b3b0a.jpg" alt="場地座位圖" class="venue-map-img">
+        <ul style="margin-top:16px;list-style:none;padding:0;font-size:0.95em;">
+          <li><span
+              style="display:inline-block;width:15px;height:15px;background:#0c71f5;border-radius:3px;margin-right:6px;"></span>VVIP
+          </li>
+          <li><span
+              style="display:inline-block;width:15px;height:15px;background:#f91515;border-radius:3px;margin-right:6px;"></span>紅區
+          </li>
+          <li><span
+              style="display:inline-block;width:15px;height:15px;background:#7b15f7;border-radius:3px;margin-right:6px;"></span>紫區
+          </li>
+          <li><span
+              style="display:inline-block;width:15px;height:15px;background:#f8e922;border-radius:3px;margin-right:6px;"></span>黃區
+          </li>
+        </ul>
+      </div>
+      <!-- 票價座位選擇 -->
+      <div class="choose-ticket half-width">
+        <h3 style="text-align:center; border-bottom: 2px solid #ff8a00; color: #363636;">選擇座位與票價</h3>
+        <form id="ticketForm">
+          <div class="zone-list" style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- VVIP區 -->
+            <div class="zone-block vvip">
+              <div class="zone-title"><strong>VVIP區</strong></div>
+              <ul class="subzone-list">
+                <li class="subzone-row"><span>VVIP1</span><span class="remain">剩餘 10</span>
+                  <button type="button" class="ticket-qty-btn" data-target="vvip1" data-action="-">-</button>
+                  <span class="ticket-qty" id="qty-vvip1">0</span>
+                  <button type="button" class="ticket-qty-btn" data-target="vvip1" data-action="+">+</button>
+                  <input type="hidden" name="vvip1" value="0" data-price="8980">
+                  <span class="ticket-price">$8980</span>
+                </li>
+                <li class="subzone-row">
+                  <span>VVIP2</span>
+                  <span class="remain">剩餘 8</span>
+                  <button type="button" class="ticket-qty-btn" data-target="vvip2" data-action="-">-</button>
+                  <span class="ticket-qty" id="qty-vvip2">0</span>
+                  <button type="button" class="ticket-qty-btn" data-target="vvip2" data-action="+">+</button>
+                  <input type="hidden" name="vvip2" value="0" data-price="8980">
+                  <span class="ticket-price">$8980</span>
+                </li>
+              </ul>
+            </div>
+            <!-- 紅區 -->
+            <div class="zone-block red">
+              <div class="zone-title"><strong>紅區</strong></div>
+              <ul class="subzone-list">
+                <li class="subzone-row"><span>紅1A</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red1a" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red1a">0</span><button type="button" class="ticket-qty-btn" data-target="red1a"
+                    data-action="+">+</button><input type="hidden" name="red1a" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紅1B</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red1b" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red1b">0</span><button type="button" class="ticket-qty-btn" data-target="red1b"
+                    data-action="+">+</button><input type="hidden" name="red1b" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紅1C</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red1c" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red1c">0</span><button type="button" class="ticket-qty-btn" data-target="red1c"
+                    data-action="+">+</button><input type="hidden" name="red1c" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紅1D</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red1d" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red1d">0</span><button type="button" class="ticket-qty-btn" data-target="red1d"
+                    data-action="+">+</button><input type="hidden" name="red1d" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紅1E</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red1e" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red1e">0</span><button type="button" class="ticket-qty-btn" data-target="red1e"
+                    data-action="+">+</button><input type="hidden" name="red1e" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紅2A</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red2a" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red2a">0</span><button type="button" class="ticket-qty-btn" data-target="red2a"
+                    data-action="+">+</button><input type="hidden" name="red2a" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紅2B</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red2b" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red2b">0</span><button type="button" class="ticket-qty-btn" data-target="red2b"
+                    data-action="+">+</button><input type="hidden" name="red2b" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紅2C</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red2c" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red2c">0</span><button type="button" class="ticket-qty-btn" data-target="red2c"
+                    data-action="+">+</button><input type="hidden" name="red2c" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紅2D</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red2d" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red2d">0</span><button type="button" class="ticket-qty-btn" data-target="red2d"
+                    data-action="+">+</button><input type="hidden" name="red2d" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紅2E</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="red2e" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-red2e">0</span><button type="button" class="ticket-qty-btn" data-target="red2e"
+                    data-action="+">+</button><input type="hidden" name="red2e" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+              </ul>
+            </div>
+            <!-- 紫區 -->
+            <div class="zone-block purple">
+              <div class="zone-title"><strong>紫區</strong></div>
+              <ul class="subzone-list">
+                <li class="subzone-row"><span>紫1A</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple1a" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple1a">0</span><button type="button" class="ticket-qty-btn" data-target="purple1a"
+                    data-action="+">+</button><input type="hidden" name="purple1a" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紫1B</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple1b" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple1b">0</span><button type="button" class="ticket-qty-btn" data-target="purple1b"
+                    data-action="+">+</button><input type="hidden" name="purple1b" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紫1C</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple1c" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple1c">0</span><button type="button" class="ticket-qty-btn" data-target="purple1c"
+                    data-action="+">+</button><input type="hidden" name="purple1c" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紫1D</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple1d" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple1d">0</span><button type="button" class="ticket-qty-btn" data-target="purple1d"
+                    data-action="+">+</button><input type="hidden" name="purple1d" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紫1E</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple1e" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple1e">0</span><button type="button" class="ticket-qty-btn" data-target="purple1e"
+                    data-action="+">+</button><input type="hidden" name="purple1e" value="0" data-price="7880"><span
+                    class="ticket-price">$7880</span></li>
+                <li class="subzone-row"><span>紫2A</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple2a" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple2a">0</span><button type="button" class="ticket-qty-btn" data-target="purple2a"
+                    data-action="+">+</button><input type="hidden" name="purple2a" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紫2B</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple2b" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple2b">0</span><button type="button" class="ticket-qty-btn" data-target="purple2b"
+                    data-action="+">+</button><input type="hidden" name="purple2b" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紫2C</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple2c" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple2c">0</span><button type="button" class="ticket-qty-btn" data-target="purple2c"
+                    data-action="+">+</button><input type="hidden" name="purple2c" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紫2D</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple2d" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple2d">0</span><button type="button" class="ticket-qty-btn" data-target="purple2d"
+                    data-action="+">+</button><input type="hidden" name="purple2d" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>紫2E</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="purple2e" data-action="-">-</button><span class="ticket-qty"
+                    id="qty-purple2e">0</span><button type="button" class="ticket-qty-btn" data-target="purple2e"
+                    data-action="+">+</button><input type="hidden" name="purple2e" value="0" data-price="6680"><span
+                    class="ticket-price">$6680</span></li>
+              </ul>
+            </div>
+            <!-- 黃區 2A-2E（兩種價） -->
+            <div class="zone-block yellow">
+              <div class="zone-title"><strong>黃區</strong></div>
+              <ul class="subzone-list">
+                <li class="subzone-row"><span>黃2A</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2a-7280" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2a-7280">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2a-7280" data-action="+">+</button><input type="hidden" name="yellow2a-7280"
+                    value="0" data-price="7280"><span class="ticket-price">$7280</span></li>
+                <li class="subzone-row"><span>黃2A</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2a-6680" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2a-6680">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2a-6680" data-action="+">+</button><input type="hidden" name="yellow2a-6680"
+                    value="0" data-price="6680"><span class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>黃2B</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2b-7280" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2b-7280">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2b-7280" data-action="+">+</button><input type="hidden" name="yellow2b-7280"
+                    value="0" data-price="7280"><span class="ticket-price">$7280</span></li>
+                <li class="subzone-row"><span>黃2B</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2b-6680" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2b-6680">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2b-6680" data-action="+">+</button><input type="hidden" name="yellow2b-6680"
+                    value="0" data-price="6680"><span class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>黃2C</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2c-7280" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2c-7280">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2c-7280" data-action="+">+</button><input type="hidden" name="yellow2c-7280"
+                    value="0" data-price="7280"><span class="ticket-price">$7280</span></li>
+                <li class="subzone-row"><span>黃2C</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2c-6680" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2c-6680">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2c-6680" data-action="+">+</button><input type="hidden" name="yellow2c-6680"
+                    value="0" data-price="6680"><span class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>黃2D</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2d-7280" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2d-7280">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2d-7280" data-action="+">+</button><input type="hidden" name="yellow2d-7280"
+                    value="0" data-price="7280"><span class="ticket-price">$7280</span></li>
+                <li class="subzone-row"><span>黃2D</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2d-6680" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2d-6680">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2d-6680" data-action="+">+</button><input type="hidden" name="yellow2d-6680"
+                    value="0" data-price="6680"><span class="ticket-price">$6680</span></li>
+                <li class="subzone-row"><span>黃2E</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2e-7280" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2e-7280">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2e-7280" data-action="+">+</button><input type="hidden" name="yellow2e-7280"
+                    value="0" data-price="7280"><span class="ticket-price">$7280</span></li>
+                <li class="subzone-row"><span>黃2E</span><span class="remain">剩餘 10</span><button type="button"
+                    class="ticket-qty-btn" data-target="yellow2e-6680" data-action="-">-</button><span
+                    class="ticket-qty" id="qty-yellow2e-6680">0</span><button type="button" class="ticket-qty-btn"
+                    data-target="yellow2e-6680" data-action="+">+</button><input type="hidden" name="yellow2e-6680"
+                    value="0" data-price="6680"><span class="ticket-price">$6680</span></li>
+              </ul>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+  <div class="total-section">
+    總金額：<span id="total">NT$ 0</span>
+  </div>
+  <button class="buy-btn" id="goConfirm">確認購票</button>
+  <!-- 排隊中遮罩 -->
+  <div id="queueMask" style="display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;">
+    <div style="background:#fff;padding:36px 48px 32px 48px;border-radius:18px;box-shadow:0 8px 32px #0003;text-align:center;min-width:260px;">
+      <div style="font-size:1.3em;font-weight:bold;margin-bottom:18px;">排隊中，請稍候…</div>
+      <div class="queue-spinner" style="margin:0 auto 12px;width:48px;height:48px;border:6px solid #eee;border-top:6px solid #1d3557;border-radius:50%;animation:queue-spin 1s linear infinite;"></div>
+      <div style="color:#888;font-size:1em;">系統正在為您分配座位，請勿關閉視窗</div>
+    </div>
+  </div>
+  <style>
+    @keyframes queue-spin { 100% { transform: rotate(360deg); } }
+  </style>
+  </div>
+
+  <script>
+    // 排隊功能
+    document.getElementById('goConfirm').addEventListener('click', function(e) {
+      e.preventDefault();
+      var mask = document.getElementById('queueMask');
+      mask.style.display = 'flex';
+      mask.style.alignItems = 'center';
+      mask.style.justifyContent = 'center';
+      setTimeout(function() {
+        window.location.href ='confirm.html';
+      }, 5000);
+    });
+    // 場次按鈕切換
+    document.querySelectorAll('.session-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.session-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('date').value = this.getAttribute('data-date');
+      });
+    });
+    // ...existing code...
+    // 數量加減與金額計算
+    const form = document.getElementById('ticketForm');
+    const totalSpan = document.getElementById('total');
+    const maxQty = 4;
+    const minQty = 0;
+    function updateTotal() {
+      let total = 0;
+      form.querySelectorAll('input[type="hidden"]').forEach(input => {
+        const price = parseInt(input.dataset.price, 10);
+        const count = parseInt(input.value, 10) || 0;
+        total += price * count;
+      });
+      totalSpan.textContent = `NT$ ${total.toLocaleString()}`;
+    }
+    form.addEventListener('click', function (e) {
+      if (e.target.classList.contains('ticket-qty-btn')) {
+        const target = e.target.getAttribute('data-target');
+        const action = e.target.getAttribute('data-action');
+        const input = form.querySelector(`input[name="${target}"]`);
+        const qtySpan = document.getElementById(`qty-${target}`);
+        let val = parseInt(input.value, 10) || 0;
+        if (action === '+') {
+          if (val < maxQty) val++;
+        } else {
+          if (val > minQty) val--;
+        }
+        input.value = val;
+        qtySpan.textContent = val;
+        updateTotal();
+      }
+    });
+    // 初始化金額
+    updateTotal();
+
+  </script>
+  <script src="./select_hook.js" defer></script>
+</body>
+
+</html>

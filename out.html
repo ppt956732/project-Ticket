@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ticket外部售票導引</title>
+    <link rel="icon" type="image/png" href="./img/ICON.png">
+    <link rel="stylesheet" href="./out.css" />
+    <link rel="stylesheet" href="./indstyle.css" />
+</head>
+
+<body>
+
+    <!-- 上方：活動海報 -->
+    <header aria-label="網站頁首">
+        <div class="app">
+            <img class="logo" src="./img/ICON.png">
+            <P class="logo-text">Ticket</P>
+            <nav aria-label="主選單">
+                <ul>
+                    <li><a href="./">首頁</a></li>
+                    <li><a href="./">活動</a></li>
+                    <li><a href="./">最新消息</a></li>
+                    <li><a href="./">Q&A</a></li>
+                </ul>
+            </nav>
+            <a href="/login" class="login-btn">會員登入</a>
+        </div>
+    </header>
+    <section class="hero" aria-label="活動海報">
+        <figure class="poster">
+            <img src="./img/5433e856-da58-4258-b22f-74309f5353d7.webp" alt="活動海報：TWICE演唱會" />
+            <div class="slide-caption">
+                <div class="slide-title">TWICE 巡迴演唱會</div>
+            </div>
+        </figure>
+    </section>
+
+    <!-- 中段：購票資訊 + 外部售票 -->
+    <main class="purchase" id="main">
+        <section class="card" aria-labelledby="buy-title">
+            <!-- 左：資訊 -->
+            <div class="meta">
+                <h1 class="title" id="buy-title">
+                    <p>活動名稱: TWICE THIS IS FOR WORLD </p>
+                    <span class="badge hot">熱賣中</span>
+                    <!-- 其他狀態可改：soon / soldout -->
+                </h1>
+
+                <div>
+                    <div class="field">演出日期 / 時間</div>
+                    <div class="value"><a
+                            href="https://www.google.com/calendar/render?action=TEMPLATE&text=TWICE+THIS+IS+FOR+WORLD+TOUR+IN+KAOHSIUNG&dates=20251122T103000Z/20251122T133000Z&details=TWICE+巡迴演唱會+2025%2F11%2F22+18%3A30+%E9%AB%98%E9%9B%84%E5%9C%8B%E5%AE%B6%E9%AB%94%E8%82%B2%E5%A0%B4&location=%E9%AB%98%E9%9B%84%E5%9C%8B%E5%AE%B6%E9%AB%94%E8%82%B2%E5%A0%B4+(%E4%B8%96%E9%81%8B%E4%B8%BB%E5%A0%B4%E9%A4%A8)&sf=true"
+                            target="_blank" rel="noopener" class="add-calendar-btn">
+                            2025/11/22（六）18:30</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="field">地點</div>
+                    <div class="value"><a
+                            href="https://www.bing.com/maps?&ty=18&q=%E9%AB%98%E9%9B%84%E5%9C%8B%E5%AE%B6%E9%AB%94%E8%82%B2%E5%A0%B4%20%28%E4%B8%96%E9%81%8B%E4%B8%BB%E5%A0%B4%E9%A4%A8%29&ss=ypid.YN8501x2647018735532874681&mb=22.708334~120.284843~22.693626~120.306001&description=813%E9%AB%98%E9%9B%84%E5%B8%82%E4%B8%96%E9%81%8B%E5%A4%A7%E9%81%93100%E8%99%9F&cardbg=%23219AB6&dt=1757386800000&tt=%E4%B8%96%E9%81%8B%E4%B8%BB%E5%A0%B4%E9%A4%A8%20&tsts0=%2526ty%253D18%2526q%253D%2525E9%2525AB%252598%2525E9%25259B%252584%2525E5%25259C%25258B%2525E5%2525AE%2525B6%2525E9%2525AB%252594%2525E8%252582%2525B2%2525E5%2525A0%2525B4%252520%252528%2525E4%2525B8%252596%2525E9%252581%25258B%2525E4%2525B8%2525BB%2525E5%2525A0%2525B4%2525E9%2525A4%2525A8%252529%2526ss%253Dypid.YN8501x2647018735532874681%2526mb%253D22.708334~120.284843~22.693626~120.306001%2526description%253D813%2525E9%2525AB%252598%2525E9%25259B%252584%2525E5%2525B8%252582%2525E4%2525B8%252596%2525E9%252581%25258B%2525E5%2525A4%2525A7%2525E9%252581%252593100%2525E8%252599%25259F%2526cardbg%253D%252523219AB6%2526dt%253D1757386800000&tstt0=%E4%B8%96%E9%81%8B%E4%B8%BB%E5%A0%B4%E9%A4%A8%20&cp=22.70098~120.290101&lvl=16&pi=0&ftst=0&ftics=False&v=2&sV=2&form=S00027">
+                            高雄國家體育場 (世運主場館)</a></div>
+                </div>
+                <div>
+                    <div class="field">售票網站</div>
+                    <div class="value">拓元售票系統</div>
+                </div>
+                <div>
+                    <div class="field">售賣時間</div>
+                    <div class="value">2025/9/10 11AM 拓元售票系統全面開賣</div>
+                </div>
+            </div>
+
+            <!-- 右：外部購票 CTA -->
+            <aside class="actions" aria-label="購票操作">
+                <a class="btn-primary" href="https://tixcraft.com/activity/detail/25_twice" target="_blank"
+                    rel="noopener" aria-label="前往外部售票平台（在新分頁開啟）">
+                    立即購票
+                    <span class="ext-icon" aria-hidden="true">↗</span>
+                </a>
+                <div class="hint">將在新分頁開啟官方或合作售票網站</div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- 下段：活動介紹 -->
+    <section class="desc" aria-labelledby="desc-title">
+        <article class="card">
+            <h2 id="desc-title">活動介紹</h2>
+            <p>終結10年等待！2025最強初登場！</p>
+            <p>TWICE THIS IS FOR WORLD TOUR IN KAOHSIUNG</p>
+            <p>11月22日 （六）震撼降臨 高雄世運</p>
+            <p>The wait is over! The most anticipated TWICE THIS IS FOR WORLD TOUR comes to Kaohsiung for the first</p>
+            <p>time ever on 22 Nov. Set your reminders and get your tickets on time!</p>
+            <p>TWICE THIS IS FOR WORLD TOUR IN KAOHSIUNG</p>
+            <p>時間：2025/11/22 (六)</p>
+            <p>地點：高雄國家體育場 (世運主場館)</p>
+            <p>票價：NTD 8800 / 6800 / 5800 / 4800 / 3800 / 2800 / 1800</p>
+            <p>✦限量VIP SEATED，包含演前Soundcheck、VIP 掛繩和吊牌一組、明信片組等，完整詳情請至拓元售票頁面✦</p>
+            <p> 關於視線遮蔽區，請務必至拓元售票頁面查看，請於購買前審慎考慮，確定可接受再行購票，現場將不接受以視線遮蔽為由退票或換位，感謝體諒。</p>
+            <ul>
+                <li>入場時間：開演前 60 分鐘開放入場</li>
+                <li>禁帶物品：危險物品、外食飲</li>
+                <li>購票提醒：請務必透過官方或合作平台購買，警惕詐騙</li>
+            </ul>
+            <div class="video-embed">
+                <iframe src="https://www.youtube.com/embed/Iy2rvUeVv1o" title="TWICE 演唱會宣傳影片" frameborder="0"
+                    allowfullscreen></iframe>
+            </div>
+        </article>
+    </section>
+
+    <!-- 警告 -->
+    <section class="warnings" aria-label="購票警告">
+        <div class="cards">
+            <h2>購票警告</h2>
+            <p>請務必透過官方或合作平台購買，警惕詐騙。</p>
+            <p>※本平台所售出之活動，除非特別標示，皆無提供履約保障機制。</p>
+            <p>※購買票券前，請先了解並同意以上規範，如不同意請勿購買，以免產生不必要之糾紛及損害；當進行購票及退票作業時，將視同您已瞭解並同意遵守以上全部事項。</p>
+
+        </div>
+    </section>
+
+    <footer class="footer-alt">
+        <div class="footer-top">
+            <!-- 品牌 -->
+            <div class="footer-brand">
+                <h2 class="logo">Ticket</h2>
+                <p>您的購票好幫手，安全、快速、可靠。</p>
+            </div>
+
+            <!-- 網站連結 -->
+            <nav class="footer-links">
+                <h3>相關連結</h3>
+                <ul>
+                    <li><a class="footer-link-1" href="#">關於Ticket</a></li>
+                    <li><a class="footer-link-1" href="#">會員服務條款</a></li>
+                    <li><a class="footer-link-1" href="#">隱私權政策</a></li>
+                    <li><a class="footer-link-1" href="#">Cookie偏好設定</a></li>
+                    <!-- <li><a href="#">客服中心</a></li> -->
+                </ul>
+            </nav>
+
+            <!-- 聯絡方式 -->
+            <div class="footer-contact">
+                <h3>聯絡我們</h3>
+                <p> 02-1234-5678</p>
+                <p> Ticket@concertgo.com</p>
+                <p> 台中市公益路 100 號</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Ticket. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Instagram">📸</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket-訂單確認</title>
+    <link rel="icon" type="image/png" href="./img/ICON.png">
+    <link rel="stylesheet" href="./confirm.css">
+    <link rel="stylesheet" href="./indstyle.css">
+</head>
+
+<body>
+    <header aria-label="網站頁首">
+        <div class="app">
+            <img class="logo" src="./img/ICON.png">
+            <P class="logo-text">Ticket</P>
+            <nav aria-label="主選單">
+                <ul>
+                    <li><a href="/">首頁</a></li>
+                    <li><a href="/">活動</a></li>
+                    <li><a href="/">最新消息</a></li>
+                    <li><a href="/">購票</a></li>
+                    <li><a href="/">訂單資訊</a></li>
+                    <li><a href="/">Q&A</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="order-top">
+        <img class="order-poster" src="./img/ChatGPT Image 2025年9月5日 上午11_55_03.png" alt="小張海報">
+        <div class="order-countdown-wrap">
+            <div id="order-countdown" class="order-countdown">剩餘時間 10:00</div>
+        </div>
+        <div class="order-info">
+            <h2>胖虎(技安)演唱會</h2>
+            <h4>胖虎(技安)演唱會</h4>
+            <p><strong>地點：</strong>台北小巨蛋</p>
+            <p><strong>場次：</strong>2025/10/25 (六) 19:00</p>
+        </div>
+    </div>
+    <div class="order-container">
+        <form>
+            <div class="order-section member-section">
+                <div class="section-title">會員資料</div>
+                <div class="user-form-row">
+                    <label for="name">姓名</label>
+                    <p>王小明</p>
+                    <!-- <input type="text" id="name" name="name" required maxlength="20"> -->
+                </div>
+                <div class="user-form-row">
+                    <label for="phone">電話</label>
+                    <p>0912345678</p>
+                    <!-- <input type="tel" id="phone" name="phone" required maxlength="10" pattern="[0-9]{10}"> -->
+                </div>
+                <div class="user-form-row">
+                    <label for="email">電子郵件</label>
+                    <p>example@example.com</p>
+                    <!-- <input type="email" id="email" name="email" required maxlength="40"> -->
+                </div>
+            </div>
+        </form>
+
+        <div class="order-section pay-section">
+            <div class="section-title">付款方式</div>
+            <div class="user-form-row">
+                <label><input type="radio" name="pay" value="credit" checked> 信用卡</label>
+                <label><input type="radio" name="pay" value="atm"> ATM轉帳</label>
+                <label><input type="radio" name="pay" value="store"> 超商付款</label>
+            </div>
+            <!-- 新增：信用卡表單（預設顯示，選到其他方式自動隱藏） -->
+            <div class="credit-form" id="creditForm" style="display:block; margin-top:10px;">
+                <div style="display:grid; gap:10px; max-width:480px;">
+                    <label>卡號
+                        <input id="ccNumber" inputmode="numeric" pattern="[0-9\s]{14,23}" maxlength="19"
+                            placeholder="**** **** **** ****" required
+                            style="padding:10px;border:1px solid #ddd;border-radius:10px;width:100%;">
+                    </label>
+                    <div style="display:flex; gap:10px;">
+                        <label style="flex:1;">有效月/年 (MM/YY)
+                            <input id="ccExp" placeholder="MM/YY" maxlength="5" required
+                                style="padding:10px;border:1px solid #ddd;border-radius:10px;width: 100px;">
+                        </label>
+                        <label style="flex:1;">安全碼 CVC
+                            <input id="ccCvc" inputmode="numeric" maxlength="4" placeholder="3-4 碼" required
+                                style="padding:10px;border:1px solid #ddd;border-radius:10px;width: 150px;">
+                        </label>
+                    </div>
+                    <label>持卡人姓名
+                        <input id="ccName" placeholder="和信用卡相同" required
+                            style="padding:10px;border:1px solid #ddd;border-radius:10px;width: 500px;">
+                    </label>
+                    <p id="payMsg" style="color:#e63946;min-height:1.2em;margin:4px 0 0;"></p>
+                </div>
+            </div>
+
+            <!-- 可選：選 ATM/超商時顯示繳費代碼 -->
+            <div id="altPayBox"
+                style="display:none; margin-top:10px; padding:10px; border:1px dashed #bbb; border-radius:10px; max-width:480px;">
+                <div id="altPayContent" style="color:#333;"></div>
+            </div>
+        </div>
+        <!-- 新增：配送方式 -->
+        <div class="order-section delivery-section">
+            <div class="section-title">配送方式</div>
+            <div class="user-form-row">
+                <label><input type="radio" name="delivery" value="e-ticket" checked> 電子票券</label>
+                <label><input type="radio" name="delivery" value="mail"> 郵寄</label>
+            </div>
+
+            <!-- 電子票券表單 -->
+            <div id="eticketForm" style="display:block; margin-top:10px;">
+                <p style="color:#444;">您的電子票將以 <strong>QR Code</strong> 形式發送到 Email。</p>
+                <label>確認 Email
+                    <input type="email" id="etEmail" placeholder="example@mail.com" required
+                        style="padding:8px;border:1px solid #ccc;border-radius:8px;width: 200px;">
+                </label>
+            </div>
+
+            <!-- 郵寄表單 -->
+            <div id="mailForm" style="display:none; margin-top:10px;">
+                <label>收件人姓名
+                    <input type="text" id="mailName" required
+                        style="padding:8px;border:1px solid #ccc;border-radius:8px;width:100%;">
+                </label>
+                <label>收件地址
+                    <input type="text" id="mailAddr" required
+                        style="padding:8px;border:1px solid #ccc;border-radius:8px;width:100%;">
+                </label>
+                <label>聯絡電話
+                    <input type="tel" id="mailPhone" pattern="[0-9]{10}" placeholder="0912345678" required
+                        style="padding:8px;border:1px solid #ccc;border-radius:8px;width:100%;">
+                </label>
+            </div>
+        </div>
+        <div class="order-section">
+            <div class="section-title">訂單資料</div>
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>活動/場次/時間</th>
+                        <th>座位</th>
+                        <th>票價</th>
+                        <th>張數</th>
+                        <th>小計</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>胖虎(技安)巡迴演唱<br>2025/10/25 (六) 19:00</td>
+                        <td>紅1A</td>
+                        <td>NT$7,880</td>
+                        <td>2</td>
+                        <td>NT$15,760</td>
+                    </tr>
+                    <!-- 可動態產生多筆 -->
+
+                </tbody>
+            </table>
+            <div class="order-summary">總計：NT$15,760</div>
+        </div>
+        <div class="order-btns">
+            <button type="button" class="order-btn" style="border-color:#bbb;color:#bbb;">取消訂單</button>
+            <button type="submit" class="order-btn">確認下一步</button>
+        </div>
+        </form>
+    </div>
+    <footer class="footer-alt">
+        <div class="footer-top">
+            <!-- 品牌 -->
+            <div class="footer-brand">
+                <h2 class="logo">Ticket</h2>
+                <p>您的購票好幫手，安全、快速、可靠。</p>
+            </div>
+
+            <!-- 網站連結 -->
+            <nav class="footer-links">
+                <h3>相關連結</h3>
+                <ul>
+                    <li><a class="footer-link-1" href="#">關於Ticket</a></li>
+                    <li><a class="footer-link-1" href="#">會員服務條款</a></li>
+                    <li><a class="footer-link-1" href="#">隱私權政策</a></li>
+                    <li><a class="footer-link-1" href="#">Cookie偏好設定</a></li>
+                    <!-- <li><a href="#">客服中心</a></li> -->
+                </ul>
+            </nav>
+
+            <!-- 聯絡方式 -->
+            <div class="footer-contact">
+                <h3>聯絡我們</h3>
+                <p> 02-1234-5678</p>
+                <p> Ticket@concertgo.com</p>
+                <p> 台中市公益路 100 號</p>
+            </div>
+        </div>
+    </footer>   
+</body>
+<script>
+    // 倒數計時 10 分鐘
+    let remain = 10 * 60;
+    const el = document.getElementById('order-countdown');
+    function updateCountdown() {
+        const min = String(Math.floor(remain / 60)).padStart(2, '0');
+        const sec = String(remain % 60).padStart(2, '0');
+        el.textContent = `剩餘時間 ${min}:${sec}`;
+        if (remain > 0) remain--;
+        else el.textContent = '訂單已逾時';
+    }
+    updateCountdown();
+    let timer = setInterval(() => {
+        updateCountdown();
+        if (remain <= 0) clearInterval(timer);
+    }, 1000);
+
+    // === 付款方式切換 ===
+    const payRadios = document.querySelectorAll('input[name="pay"]');
+    const creditForm = document.getElementById('creditForm');
+    const altPayBox = document.getElementById('altPayBox');
+    const altPayContent = document.getElementById('altPayContent');
+
+    payRadios.forEach(r => {
+        r.addEventListener('change', () => {
+            if (r.checked && r.value === 'credit') {
+                creditForm.style.display = 'block';
+                altPayBox.style.display = 'none';
+                altPayContent.innerHTML = '';
+            } else if (r.checked && r.value === 'atm') {
+                creditForm.style.display = 'none';
+                altPayBox.style.display = 'block';
+                altPayContent.innerHTML = genAtmBlock();
+            } else if (r.checked && r.value === 'store') {
+                creditForm.style.display = 'none';
+                altPayBox.style.display = 'block';
+                altPayContent.innerHTML = genStoreBlock();
+            }
+        });
+    });
+
+    function genAtmBlock() {
+        const bank = '808 玉山銀行';
+        const vAcc = '812' + Math.floor(100000000 + Math.random() * 900000000); // 12碼虛擬帳號
+        return `<strong>ATM 轉帳資訊</strong><br>銀行：${bank}<br>虛擬帳號：<code>${vAcc}</code><br>繳費期限：10 分鐘內`;
+    }
+    function genStoreBlock() {
+        const code = 'CVS' + Math.floor(100000 + Math.random() * 900000);
+        return `<strong>超商繳費代碼</strong><br>代碼：<code>${code}</code><br>請至 7-11 / 全家 機台輸入代碼列印單據繳費。`;
+    }
+
+    // === 攔截確認下一步 ===
+    document.querySelectorAll('.order-btns button.order-btn')[1].addEventListener('click', onPaySubmit);
+
+    function onPaySubmit(e) {
+        e.preventDefault();
+
+        const chosen = document.querySelector('input[name="pay"]:checked')?.value || 'credit';
+        if (chosen === 'credit') {
+            const ok = validateCard();
+            if (!ok) return;
+            doFakeCharge(); // 模擬刷卡
+        } else {
+            // ATM / 超商直接當作下單成功，導到「待付款/訂單成立」頁
+            alert('訂單已成立，請依畫面顯示之繳費資訊完成付款。');
+            location.href = 'success.html'; // 你可以改成「待付款」頁或 QR 票券頁
+        }
+    }
+
+    // === 基本驗證（前端） ===
+    function validateCard() {
+        const msg = document.getElementById('payMsg');
+        const num = document.getElementById('ccNumber').value.replace(/\s+/g, '');
+        const exp = document.getElementById('ccExp').value.trim();
+        const cvc = document.getElementById('ccCvc').value.trim();
+        const name = document.getElementById('ccName').value.trim();
+
+        if (!/^\d{13,19}$/.test(num) || !luhnCheck(num)) {
+            msg.textContent = '卡號格式不正確或未通過檢查。';
+            return false;
+        }
+        if (!/^\d{2}\/\d{2}$/.test(exp)) {
+            msg.textContent = '效期請輸入 MM/YY。';
+            return false;
+        } else {
+            const [mm, yy] = exp.split('/').map(s => parseInt(s, 10));
+            if (mm < 1 || mm > 12) {
+                msg.textContent = '效期月份錯誤。';
+                return false;
+            }
+            // 簡易到期檢查（把 YY 轉 20YY）
+            const now = new Date();
+            const exDate = new Date(2000 + yy, mm);
+            if (exDate < new Date(now.getFullYear(), now.getMonth())) {
+                msg.textContent = '信用卡已過期。';
+                return false;
+            }
+        }
+        if (!/^\d{3,4}$/.test(cvc)) {
+            msg.textContent = 'CVC 需為 3–4 碼數字。';
+            return false;
+        }
+        if (name.length < 2) {
+            msg.textContent = '請輸入持卡人姓名。';
+            return false;
+        }
+        msg.textContent = '';
+        return true;
+    }
+
+    // Luhn 檢查
+    function luhnCheck(num) {
+        let sum = 0, toggle = false;
+        for (let i = num.length - 1; i >= 0; i--) {
+            let n = parseInt(num[i], 10);
+            if (toggle) { n *= 2; if (n > 9) n -= 9; }
+            sum += n;
+            toggle = !toggle;
+        }
+        return sum % 10 === 0;
+    }
+
+    // 模擬刷卡請款
+    function doFakeCharge() {
+        const btn = document.querySelectorAll('.order-btns button.order-btn')[1];
+        btn.disabled = true; btn.textContent = '交易處理中…';
+        setTimeout(() => {
+            alert('刷卡成功！已完成付款。');
+            location.href = 'success.html'; // TODO: 改成你的票券 / 訂單完成頁
+        }, 1000);
+    }
+
+    // UX：卡號自動分組 / 效期自動加斜線
+    const ccNumber = document.getElementById('ccNumber');
+    ccNumber.addEventListener('input', () => {
+        ccNumber.value = ccNumber.value.replace(/\D+/g, '').replace(/(.{4})/g, '$1 ').trim();
+    });
+    const ccExp = document.getElementById('ccExp');
+    ccExp.addEventListener('input', () => {
+        ccExp.value = ccExp.value
+            .replace(/[^\d]/g, '')
+            .slice(0, 4)
+            .replace(/^(\d{2})(\d{1,2})?$/, (_, m, y) => y ? `${m}/${y}` : m);
+    });
+    // === 配送方式切換 ===
+    const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+    const eticketForm = document.getElementById('eticketForm');
+    const mailForm = document.getElementById('mailForm');
+    deliveryRadios.forEach(r => {
+        r.addEventListener('change', () => {
+            if (r.checked && r.value === 'e-ticket') {
+                eticketForm.style.display = 'block';
+                mailForm.style.display = 'none';
+            } else if (r.checked && r.value === 'mail') {
+                eticketForm.style.display = 'none';
+                mailForm.style.display = 'block';
+            }
+        });
+    });
+
+</script>
+
+</html>
